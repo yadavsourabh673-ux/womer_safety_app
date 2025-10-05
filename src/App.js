@@ -32,18 +32,19 @@ import RegisterPage from './components/RegisterPage';
 import LoginPage from './components/LoginPage';
 import VoiceCommandButton from './components/VoiceCommandButton';
 import VoiceRecorder from './components/VoiceRecorder';
+import VideoRecorder from './components/VideoRecorder';
 import LiveLocationShare from './components/LiveLocationShare';
 import LiveLocationTracker from './components/LiveLocationTracker';
 
 // Add FontAwesome icons to library
 library.add(
-  faShieldAlt, 
-  faExclamationTriangle, 
-  faAddressBook, 
-  faMapMarkerAlt, 
-  faPhone, 
-  faLightbulb, 
-  faTimes, 
+  faShieldAlt,
+  faExclamationTriangle,
+  faAddressBook,
+  faMapMarkerAlt,
+  faPhone,
+  faLightbulb,
+  faTimes,
   faTrash,
   faComment,
   faUser,
@@ -51,7 +52,8 @@ library.add(
   faLock,
   faDroplet,
   faUserPlus,
-  faArrowRight
+  faArrowRight,
+  faVideo
 );
 
 // Wrapper component for LiveLocationTracker to extract sessionId from URL
@@ -275,7 +277,7 @@ function App() {
   };
 
   // SOS alert handler
-  const handleSOS = () => {
+  const handleSOS = (videoBlob) => {
     if (emergencyContacts.length === 0) {
       alert('Please add emergency contacts first.');
       return;
@@ -292,7 +294,7 @@ function App() {
           
           // In a real app, this would send SMS with location link
           // For demo purposes, we'll show what would be sent
-          const message = `SOS EMERGENCY: I need immediate help! My current location: ${mapsUrl}`;
+          const message = `SOS EMERGENCY: I need immediate help! My current location: ${mapsUrl}${videoBlob ? ' (Video evidence attached)' : ''}`;
           
           // Create a list of contacts who would receive the message
           let contactsList = '';
@@ -569,7 +571,9 @@ function App() {
         
         <main>
           <SOSButton onSOS={handleSOS} />
-          
+
+          <VideoRecorder />
+
           <section className="features-section">
             <FeatureCard 
               icon="address-book" 

@@ -267,6 +267,20 @@ body::before {
   transform: scale(0.95);
 }
 
+.sos-button.recording {
+  background: linear-gradient(135deg, #d32f2f 0%, #b71c1c 100%);
+  animation: recording-pulse 1s ease-in-out infinite alternate;
+}
+
+@keyframes recording-pulse {
+  0% {
+    box-shadow: 0 15px 40px rgba(211, 47, 47, 0.4);
+  }
+  100% {
+    box-shadow: 0 15px 40px rgba(211, 47, 47, 0.8);
+  }
+}
+
 .sos-instruction {
   margin-top: 20px;
   color: #666;
@@ -1273,4 +1287,119 @@ footer p {
   .modal-content {
     max-height: 95vh;
   }
+}
+/* Video Recorder Styles */
+.video-recorder-section {
+  margin: 30px 0;
+  padding: 25px;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.video-recorder-section h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  background: linear-gradient(135deg, #ff6b9d 0%, #c44569 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.recorder-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.recorder-video {
+  width: 100%;
+  max-width: 400px;
+  height: auto;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  background: #000;
+}
+
+.recorder-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  width: 100%;
+  max-width: 400px;
+}
+
+.record-btn {
+  padding: 15px 30px;
+  border: none;
+  border-radius: 25px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.record-btn.start {
+  background: linear-gradient(135deg, #4caf50 0%, #45a049 100%);
+  color: white;
+}
+
+.record-btn.start:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 30px rgba(76, 175, 80, 0.4);
+}
+
+.record-btn.stop {
+  background: linear-gradient(135deg, #f44336 0%, #d32f2f 100%);
+  color: white;
+  animation: recording-pulse 1s ease-in-out infinite alternate;
+}
+
+.record-btn.stop:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 30px rgba(244, 67, 54, 0.4);
+}
+
+.post-record-controls {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+}
+
+.send-btn, .download-btn {
+  flex: 1;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 20px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.send-btn {
+  background: linear-gradient(135deg, #2196f3 0%, #1976d2 100%);
+  color: white;
+}
+
+.send-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 25px rgba(33, 150, 243, 0.4);
+}
+
+.download-btn {
+  background: linear-gradient(135deg, #ff9800 0%, #f57c00 100%);
+  color: white;
+}
+
+.download-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 25px rgba(255, 152, 0, 0.4);
 }

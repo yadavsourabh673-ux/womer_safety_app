@@ -1,0 +1,412 @@
+/* Voice Recorder Styles */
+.voice-recorder-container {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  z-index: 998;
+}
+
+.voice-recorder-toggle {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: none;
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  color: white;
+  font-size: 28px;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(245, 87, 108, 0.4);
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.voice-recorder-toggle:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 20px rgba(245, 87, 108, 0.6);
+}
+
+.voice-recorder-toggle:active {
+  transform: scale(0.95);
+}
+
+.voice-recorder-toggle.active {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.recorder-icon {
+  font-size: 28px;
+}
+
+.recording-badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  background: #ff4757;
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid white;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.voice-recorder-panel {
+  position: absolute;
+  bottom: 70px;
+  right: 0;
+  width: 400px;
+  max-height: 600px;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+  animation: slideUp 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.recorder-header {
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  color: white;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.recorder-header h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.close-btn {
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  color: white;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.close-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: rotate(90deg);
+}
+
+.recorder-controls {
+  padding: 20px;
+  border-bottom: 1px solid #eee;
+}
+
+.record-btn {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.record-btn.start {
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  color: white;
+  box-shadow: 0 4px 15px rgba(245, 87, 108, 0.3);
+}
+
+.record-btn.start:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(245, 87, 108, 0.4);
+}
+
+.record-btn.pause {
+  background: linear-gradient(135deg, #ffa502 0%, #ff6348 100%);
+  color: white;
+  box-shadow: 0 4px 15px rgba(255, 165, 2, 0.3);
+}
+
+.record-btn.resume {
+  background: linear-gradient(135deg, #1dd1a1 0%, #10ac84 100%);
+  color: white;
+  box-shadow: 0 4px 15px rgba(29, 209, 161, 0.3);
+}
+
+.record-btn.stop {
+  background: linear-gradient(135deg, #ee5a6f 0%, #c44569 100%);
+  color: white;
+  box-shadow: 0 4px 15px rgba(238, 90, 111, 0.3);
+}
+
+.record-btn:hover {
+  transform: translateY(-2px);
+}
+
+.record-btn:active {
+  transform: translateY(0);
+}
+
+.btn-icon {
+  font-size: 18px;
+}
+
+.recording-active {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.recording-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 15px;
+  background: linear-gradient(135deg, #fff5f5 0%, #ffe5e5 100%);
+  border-radius: 12px;
+}
+
+.red-dot {
+  width: 12px;
+  height: 12px;
+  background: #ff4757;
+  border-radius: 50%;
+  animation: blink 1s ease-in-out infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.recording-time {
+  font-size: 24px;
+  font-weight: 700;
+  color: #ff4757;
+  font-family: 'Courier New', monospace;
+}
+
+.recording-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.recordings-list {
+  padding: 20px;
+  flex: 1;
+  overflow-y: auto;
+  max-height: 350px;
+}
+
+.recordings-list h4 {
+  margin: 0 0 15px 0;
+  font-size: 16px;
+  color: #333;
+}
+
+.no-recordings {
+  text-align: center;
+  color: #999;
+  padding: 30px 20px;
+  font-size: 14px;
+}
+
+.recordings-items {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.recording-item {
+  background: #f8f9fa;
+  border-radius: 12px;
+  padding: 15px;
+  transition: all 0.3s ease;
+}
+
+.recording-item:hover {
+  background: #f0f1f3;
+  transform: translateX(-5px);
+}
+
+.recording-info {
+  margin-bottom: 10px;
+}
+
+.recording-name {
+  margin: 0 0 5px 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+}
+
+.recording-meta {
+  margin: 0;
+  font-size: 12px;
+  color: #666;
+}
+
+.recording-actions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.audio-player {
+  width: 100%;
+  height: 35px;
+}
+
+.recording-buttons {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.action-btn {
+  background: white;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  padding: 8px 15px;
+  font-size: 18px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.action-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.action-btn.download {
+  border-color: #667eea;
+}
+
+.action-btn.download:hover {
+  background: #667eea;
+  border-color: #667eea;
+}
+
+.action-btn.delete {
+  border-color: #ff4757;
+}
+
+.action-btn.delete:hover {
+  background: #ff4757;
+  border-color: #ff4757;
+}
+
+.recorder-info {
+  padding: 15px 20px;
+  background: linear-gradient(135deg, #fff9e6 0%, #ffe5b4 100%);
+  border-top: 1px solid #eee;
+}
+
+.recorder-info p {
+  margin: 0;
+  font-size: 13px;
+  color: #666;
+  line-height: 1.5;
+}
+
+/* Scrollbar Styles */
+.recordings-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.recordings-list::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+.recordings-list::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  border-radius: 10px;
+}
+
+.recordings-list::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #e082ea 0%, #e4465b 100%);
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .voice-recorder-container {
+    bottom: 20px;
+    right: 20px;
+  }
+  
+  .voice-recorder-toggle {
+    width: 55px;
+    height: 55px;
+    font-size: 24px;
+  }
+  
+  .voice-recorder-panel {
+    width: calc(100vw - 40px);
+    max-width: 350px;
+    max-height: 500px;
+  }
+  
+  .recorder-header h3 {
+    font-size: 16px;
+  }
+  
+  .recordings-list {
+    max-height: 280px;
+  }
+}
+
+@media (max-width: 480px) {
+  .voice-recorder-container {
+    bottom: 15px;
+    right: 15px;
+  }
+  
+  .voice-recorder-toggle {
+    width: 50px;
+    height: 50px;
+    font-size: 22px;
+  }
+  
+  .voice-recorder-panel {
+    width: calc(100vw - 30px);
+    right: -15px;
+  }
+  
+  .recorder-controls {
+    padding: 15px;
+  }
+  
+  .recordings-list {
+    padding: 15px;
+    max-height: 250px;
+  }
+  
+  .recording-time {
+    font-size: 20px;
+  }
+  
+  .record-btn {
+    padding: 12px;
+    font-size: 14px;
+  }
+}
